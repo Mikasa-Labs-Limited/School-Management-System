@@ -85,7 +85,7 @@ app.post("/api/auth/login", asyncRoute(async (req, res) => {
     return;
   }
   const profile = { id: user.id as number, email: user.email as string, name: user.full_name as string, role: user.role as Role };
-  const token = jwt.sign(profile, jwtSecret!, { expiresIn: "8h", issuer: "siaka-school" });
+  const token = jwt.sign(profile, jwtSecret!, { expiresIn: "8h", issuer: "mikasa-school" });
   res.json({ token, user: profile });
 }));
 
@@ -300,4 +300,4 @@ app.use((error: unknown, _req: Request, res: Response, _next: NextFunction) => {
 });
 
 await initializeDatabase();
-app.listen(port, "0.0.0.0", () => console.log(`Siaka API listening on port ${port}`));
+app.listen(port, "0.0.0.0", () => console.log(`Mikasa API listening on port ${port}`));

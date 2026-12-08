@@ -64,10 +64,10 @@ async function api<T>(path: string, token: string, init?: RequestInit): Promise<
 }
 
 function App() {
-  const [token, setToken] = useState(() => localStorage.getItem("siaka-token") || "");
+  const [token, setToken] = useState(() => localStorage.getItem("mikasa-token") || "");
   const [user, setUser] = useState<User | null>(() => {
     try {
-      const saved = localStorage.getItem("siaka-user");
+      const saved = localStorage.getItem("mikasa-user");
       return saved ? JSON.parse(saved) as User : null;
     } catch {
       return null;
@@ -139,15 +139,15 @@ function App() {
   }, [notice]);
 
   function signOut() {
-    localStorage.removeItem("siaka-token");
-    localStorage.removeItem("siaka-user");
+    localStorage.removeItem("mikasa-token");
+    localStorage.removeItem("mikasa-user");
     setToken("");
     setUser(null);
   }
 
   function signedIn(nextToken: string, nextUser: User) {
-    localStorage.setItem("siaka-token", nextToken);
-    localStorage.setItem("siaka-user", JSON.stringify(nextUser));
+    localStorage.setItem("mikasa-token", nextToken);
+    localStorage.setItem("mikasa-user", JSON.stringify(nextUser));
     setToken(nextToken);
     setUser(nextUser);
     setError("");
@@ -238,10 +238,10 @@ function App() {
     <div className="app-shell">
       <aside className="sidebar">
         <div className="brand-lockup">
-          <div className="brand-mark">S</div>
-          <div><strong>siaka</strong><span>school management</span></div>
+          <div className="brand-mark">M</div>
+          <div><strong>Mikasa</strong><span>school management</span></div>
         </div>
-        <div className="school-switcher"><div className="school-avatar">SS</div><div><strong>Siaka School</strong><small>Academic year 2026</small></div><span className="chevron">⌄</span></div>
+        <div className="school-switcher"><div className="school-avatar">MS</div><div><strong>Mikasa School</strong><small>Academic year 2026</small></div><span className="chevron">⌄</span></div>
         <p className="nav-label">WORKSPACE</p>
         <nav className="main-nav" aria-label="Main navigation">
           {nav.map((item, index) => (
@@ -294,7 +294,7 @@ function App() {
           )}
           {page === "Fees & billing" && <FeesPage invoices={invoices} canManage={canManageFees} onInvoice={() => setModal("invoice")} onPay={(id) => setPaymentInvoice(id)} />}
           {loading && <div className="loading-indicator">Updating school records…</div>}
-          <footer className="page-footer"><span>Siaka School Management</span><span>Keep student information private and secure.</span></footer>
+          <footer className="page-footer"><span>Mikasa School Management</span><span>Keep student information private and secure.</span></footer>
         </section>
       </main>
 
@@ -363,7 +363,7 @@ function Login({ onSignedIn }: { onSignedIn: (token: string, user: User) => void
   return <div className="login-screen">
     <div className="login-decoration"><div className="login-orbit orbit-one" /><div className="login-orbit orbit-two" />    <div className="login-decoration-content"><img className="mikasa-logo" src={mikasaLogo} alt="Mikasa Labs — Technology Without Limits" /><h2>Every school day,<br />a little more organized.</h2><p>One calm place to manage the details that help students thrive.</p><div className="login-decoration-foot"><span>01</span><div /><span>School operations, made clear</span></div></div></div>
     <main className="login-panel">
-      <div className="mobile-brand"><div className="brand-mark">S</div><strong>siaka</strong></div>
+      <div className="mobile-brand"><div className="brand-mark">M</div><strong>Mikasa</strong></div>
       <div className="login-card"><p className="eyebrow">WELCOME BACK</p><h1>Sign in to your school</h1><p className="login-subtitle">Use your staff account to continue.</p>
         {error && <div className="alert alert-error" role="alert"><span>!</span>{error}</div>}
         <form className="login-form" onSubmit={(event) => void submit(event)}>
@@ -372,7 +372,7 @@ function Login({ onSignedIn }: { onSignedIn: (token: string, user: User) => void
           <button className="button button-primary login-submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"}<span>→</span></button>
         </form><p className="login-security"><span>●</span> Your school data is protected with secure sign-in.</p>
       </div>
-      <div className="login-footer"><span>© {new Date().getFullYear()} Siaka School</span><span>Powered by Mikasa Labs · Technology without limits</span></div>
+      <div className="login-footer"><span>© {new Date().getFullYear()} Mikasa Labs</span><span>Technology without limits</span></div>
     </main>
   </div>;
 }

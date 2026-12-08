@@ -1,4 +1,4 @@
-# Siaka School Management System
+# Mikasa School Management System
 
 A Docker-ready school operations starter for staff, built by Mikasa Labs. It includes a responsive dashboard, student directory, daily attendance register, fee invoices, and partial-payment tracking.
 
@@ -14,7 +14,7 @@ A Docker-ready school operations starter for staff, built by Mikasa Labs. It inc
 
 4. Open [http://localhost:8081](http://localhost:8081) and sign in with the admin credentials from `.env`.
 
-The database is retained in the `siaka-postgres` Docker volume. To stop the app while preserving data, run `docker compose down`. Back up the database volume before deploying or upgrading; do not remove the volume to troubleshoot a running school installation.
+The database is retained in a Docker volume named by `DATABASE_VOLUME_NAME` (defaults to `mikasa-school-postgres`). To stop the app while preserving data, run `docker compose down`. Back up the database volume before deploying or upgrading; do not remove the volume to troubleshoot a running school installation.
 
 ## Local development
 
