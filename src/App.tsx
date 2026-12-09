@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
-import mikasaLogo from "./assets/mikasa-labs-dark.png";
+import mikasaLogoDark from "./assets/mikasa-labs-dark.png";
+import mikasaLogoLight from "./assets/mikasa-labs-light.png";
 
 type Role = "admin" | "principal" | "teacher" | "finance";
 type User = { id: number; email: string; name: string; role: Role };
@@ -238,10 +239,10 @@ function App() {
     <div className="app-shell">
       <aside className="sidebar">
         <div className="brand-lockup">
-          <div className="brand-mark">M</div>
-          <div><strong>Mikasa</strong><span>school management</span></div>
+          <img className="brand-lockup-logo" src={mikasaLogoLight} alt="Mikasa Labs Limited" />
+          <strong className="brand-product-name">School Management System</strong>
         </div>
-        <div className="school-switcher"><div className="school-avatar">MS</div><div><strong>Mikasa School</strong><small>Academic year 2026</small></div><span className="chevron">⌄</span></div>
+        <div className="school-switcher"><div className="school-avatar">SW</div><div><strong>School workspace</strong><small>Academic year 2026</small></div><span className="chevron">⌄</span></div>
         <p className="nav-label">WORKSPACE</p>
         <nav className="main-nav" aria-label="Main navigation">
           {nav.map((item, index) => (
@@ -252,7 +253,7 @@ function App() {
           ))}
         </nav>
         <div className="sidebar-bottom">
-          <div className="sidebar-note"><span className="note-dot" /><div><strong>Powered by Mikasa Labs</strong><small>Technology without limits</small></div></div>
+          <div className="sidebar-note"><span className="note-dot" /><div><strong>Mikasa Labs Limited</strong><small>Technology without limits</small></div></div>
           <button className="profile-button" onClick={signOut}>
             <div className="user-avatar">{user.name.split(" ").map((word) => word[0]).slice(0, 2).join("")}</div>
             <div className="profile-copy"><strong>{user.name}</strong><small>{user.role}</small></div>
@@ -294,7 +295,7 @@ function App() {
           )}
           {page === "Fees & billing" && <FeesPage invoices={invoices} canManage={canManageFees} onInvoice={() => setModal("invoice")} onPay={(id) => setPaymentInvoice(id)} />}
           {loading && <div className="loading-indicator">Updating school records…</div>}
-          <footer className="page-footer"><span>Mikasa School Management</span><span>Keep student information private and secure.</span></footer>
+          <footer className="page-footer"><span>School Management System</span><span>Keep student information private and secure.</span></footer>
         </section>
       </main>
 
@@ -361,10 +362,10 @@ function Login({ onSignedIn }: { onSignedIn: (token: string, user: User) => void
   }
 
   return <div className="login-screen">
-    <div className="login-decoration"><div className="login-orbit orbit-one" /><div className="login-orbit orbit-two" />    <div className="login-decoration-content"><img className="mikasa-logo" src={mikasaLogo} alt="Mikasa Labs — Technology Without Limits" /><h2>Every school day,<br />a little more organized.</h2><p>One calm place to manage the details that help students thrive.</p><div className="login-decoration-foot"><span>01</span><div /><span>School operations, made clear</span></div></div></div>
+    <div className="login-decoration"><div className="login-orbit orbit-one" /><div className="login-orbit orbit-two" /><div className="login-decoration-content"><img className="mikasa-logo" src={mikasaLogoDark} alt="Mikasa Labs Limited — Technology Without Limits" /><h2>Every school day,<br />a little more organized.</h2><p>One calm place to manage the details that help students thrive.</p><div className="login-decoration-foot"><span>01</span><div /><span>School operations, made clear</span></div></div></div>
     <main className="login-panel">
-      <div className="mobile-brand"><div className="brand-mark">M</div><strong>Mikasa</strong></div>
-      <div className="login-card"><p className="eyebrow">WELCOME BACK</p><h1>Sign in to your school</h1><p className="login-subtitle">Use your staff account to continue.</p>
+      <div className="mobile-brand"><img src={mikasaLogoLight} alt="Mikasa Labs Limited" /><strong>School Management System</strong></div>
+      <div className="login-card"><p className="eyebrow">SCHOOL MANAGEMENT SYSTEM</p><h1>Sign in to your school</h1><p className="login-subtitle">Use your staff account to continue.</p>
         {error && <div className="alert alert-error" role="alert"><span>!</span>{error}</div>}
         <form className="login-form" onSubmit={(event) => void submit(event)}>
           <Field label="Work email"><input type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@school.edu" /></Field>
@@ -372,7 +373,7 @@ function Login({ onSignedIn }: { onSignedIn: (token: string, user: User) => void
           <button className="button button-primary login-submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"}<span>→</span></button>
         </form><p className="login-security"><span>●</span> Your school data is protected with secure sign-in.</p>
       </div>
-      <div className="login-footer"><span>© {new Date().getFullYear()} Mikasa Labs</span><span>Technology without limits</span></div>
+      <div className="login-footer"><span>© {new Date().getFullYear()} Mikasa Labs Limited</span><span>Technology without limits</span></div>
     </main>
   </div>;
 }

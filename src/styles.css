@@ -21,10 +21,10 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 
 .app-shell { min-height: 100vh; }
 .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 3; display: flex; flex-direction: column; width: 252px; padding: 27px 17px 18px; color: #d7dce6; background: var(--navy); }
-.brand-lockup { display: flex; align-items: center; gap: 11px; padding: 0 11px 29px; }
+.brand-lockup { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 0 9px 23px; }
+.brand-lockup-logo { display: block; width: 130px; height: 130px; border-radius: 12px; background: #fff; object-fit: contain; }
+.brand-product-name { color: #fff; font-size: 10px; font-weight: 600; letter-spacing: .15px; }
 .brand-mark { display: grid; width: 37px; height: 37px; flex: 0 0 auto; place-items: center; border-radius: 12px; color: white; background: linear-gradient(140deg, var(--cyan), var(--blue) 58%, #112c9a); font-family: "Segoe UI", Arial, sans-serif; font-size: 19px; font-weight: 800; box-shadow: 0 6px 15px #075ef53d; }
-.brand-lockup strong { display: block; color: #fff; font-family: "Segoe UI", Arial, sans-serif; font-size: 20px; letter-spacing: -.8px; line-height: 1.1; }
-.brand-lockup span { display: block; margin-top: 3px; color: #8591a5; font-size: 9px; letter-spacing: .55px; text-transform: uppercase; }
 .school-switcher { display: flex; align-items: center; gap: 10px; padding: 11px 10px; border: 1px solid #ffffff13; border-radius: 10px; background: #ffffff08; }
 .school-avatar { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border-radius: 9px; color: #dae2ff; background: linear-gradient(145deg, #17397d, #0879ed); font-size: 10px; font-weight: 700; }
 .school-switcher strong, .school-switcher small { display: block; }
@@ -268,7 +268,8 @@ td small { display: block; margin-top: 4px; color: #9aa3af; font-size: 9px; }
   .login-screen { grid-template-columns: 1fr; }
   .login-decoration { display: none; }
   .login-panel { min-height: 100vh; justify-content: center; padding: 35px 24px 68px; }
-  .mobile-brand { position: absolute; top: 25px; left: 24px; display: flex; align-items: center; gap: 9px; color: #1d2a41; font-family: "Segoe UI", Arial, sans-serif; font-size: 19px; font-weight: 800; letter-spacing: -.8px; }
+  .mobile-brand { position: absolute; top: 20px; left: 20px; display: flex; align-items: center; gap: 8px; color: #1d2a41; font-family: "Segoe UI", Arial, sans-serif; font-size: 11px; font-weight: 700; }
+  .mobile-brand img { width: 50px; height: 50px; border-radius: 7px; object-fit: contain; }
   .login-footer { right: 24px; left: 24px; }
 }
 @media (max-width: 520px) {

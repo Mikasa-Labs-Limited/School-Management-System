@@ -1,4 +1,6 @@
-# Mikasa School Management System
+# School Management System
+
+By Mikasa Labs Limited.
 
 A Docker-ready school operations starter for staff, built by Mikasa Labs. It includes a responsive dashboard, student directory, daily attendance register, fee invoices, and partial-payment tracking.
 
