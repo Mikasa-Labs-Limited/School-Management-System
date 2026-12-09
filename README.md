@@ -4,15 +4,21 @@ A Docker-ready school operations starter for staff, built by Mikasa Labs. It inc
 
 ## Run with Docker
 
-1. Copy `.env.example` to `.env`.
-2. Set unique values for `POSTGRES_PASSWORD`, `JWT_SECRET` (at least 32 characters), `ADMIN_EMAIL`, and `ADMIN_PASSWORD` (at least 12 characters). The values in Compose are development defaults only.
-3. Start the services from this folder:
+1. In PowerShell, prepare a local `.env` without starting Docker or the app:
+
+   ```powershell
+   .\setup.ps1
+   ```
+
+   The script preserves an existing `.env`. For a new setup, it generates unique database, JWT, and admin passwords. Open `.env` and save `ADMIN_PASSWORD` somewhere secure before continuing. You can also copy `.env.example` to `.env` manually, but replace every sample password and secret first.
+
+2. Once Docker Desktop has finished starting, launch the services from this folder:
 
    ```powershell
    docker compose up --build -d
    ```
 
-4. Open [http://localhost:8081](http://localhost:8081) and sign in with the admin credentials from `.env`.
+3. Open [http://localhost:8081](http://localhost:8081) and sign in with `ADMIN_EMAIL` and `ADMIN_PASSWORD` from `.env`.
 
 The database is retained in a Docker volume named by `DATABASE_VOLUME_NAME` (defaults to `mikasa-school-postgres`). To stop the app while preserving data, run `docker compose down`. Back up the database volume before deploying or upgrading; do not remove the volume to troubleshoot a running school installation.
 
