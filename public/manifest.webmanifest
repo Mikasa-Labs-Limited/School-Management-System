@@ -1,0 +1,10 @@
+{
+  "name": "Mikasa School Management System",
+  "short_name": "Mikasa School",
+  "description": "School operations and family portal.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#071331"
+}

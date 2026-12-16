@@ -24,6 +24,7 @@ function New-SecretHex([int]$byteCount) {
 
 $postgresPassword = New-SecretHex 24
 $jwtSecret = New-SecretHex 32
+$dataEncryptionKey = New-SecretHex 32
 $adminPassword = New-SecretHex 16
 $content = [System.IO.File]::ReadAllText($examplePath)
 $content = $content.Replace(
@@ -32,9 +33,10 @@ $content = $content.Replace(
 )
 $content = $content.Replace("POSTGRES_PASSWORD=replace-with-a-unique-password", "POSTGRES_PASSWORD=$postgresPassword")
 $content = $content.Replace("JWT_SECRET=replace-with-a-long-random-secret", "JWT_SECRET=$jwtSecret")
+$content = $content.Replace("DATA_ENCRYPTION_KEY=replace-with-a-unique-64-character-hex-key", "DATA_ENCRYPTION_KEY=$dataEncryptionKey")
 $content = $content.Replace("ADMIN_PASSWORD=change-this-password", "ADMIN_PASSWORD=$adminPassword")
 
 [System.IO.File]::WriteAllText($envPath, $content, [System.Text.Encoding]::ASCII)
-Write-Output "Created .env with unique random database, JWT, and administrator secrets."
+Write-Output "Created .env with unique random database, JWT, encryption, and administrator secrets."
 Write-Output "Open .env and save the ADMIN_PASSWORD somewhere secure before continuing."
 Write-Output "No Docker services or application processes were started."

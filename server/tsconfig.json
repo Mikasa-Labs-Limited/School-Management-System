@@ -11,5 +11,5 @@
     "forceConsistentCasingInFileNames": true,
     "types": ["node"]
   },
-  "include": ["index.ts", "db.ts"]
+  "include": ["index.ts", "db.ts", "../shared/modules.ts"]
 }
